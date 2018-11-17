@@ -45,10 +45,10 @@ minimalExample:
   materialData: "sapling:3"
 ```
 
-To get a bit more complex we can define a different item to be shown in the inventory then to give to the player:
+To get a bit more complex we can define a different item to be shown in the inventory then to give to the player. We will also add a price of 15 to the sapling:
 ```yml
 # minimalistic example
-#   the following item is a free jungle sapling
+#   the following item is a jungle sapling for 15,
 #   but is displayed as a birch sapling!
 # cost: 15 money
 differentItemsExample:
@@ -58,11 +58,11 @@ differentItemsExample:
     materialData: "sapling:2"
 ```
 
-If we don't want to give the player any item (maybe just run a command), just don't define an item appart from the *buttonItem*:
+If we don't want to give the player any item (maybe just run a command), just don't define an item apart from the *buttonItem*:
 ```yml
 # Example of not giving any item
 #   the following item is displayed as a netherstar
-#   but when players buy it, the server will simply wisper "Hi, \<player name>" to them.
+#   but when players buy it, the server will simply whisper "Hi, \<player name>" to them.
 #   cost: 1 token
 serverWisperHi:
   tokens: 1
@@ -71,6 +71,22 @@ serverWisperHi:
     displayName: "&9&lWisper Hi"
   commands:
   - "tell %player% Hi, %player%"
+```
+
+It is also possible to let the player pay both, token and money, e.g.:
+```yml
+# Example of not giving any item
+#   the following item is displayed as a netherstar
+#   but when players buy it, the server will simply whisper "Hi, \<player name>, it's now \<current time>" to them.
+#   cost: 1 token and 10 money
+serverTellTheTime:
+  tokens: 1
+  money: 10
+  buttonItem:
+    materialData: "nether_star"
+    displayName: "&9&lTell the time"
+  commands:
+  - "tell %player% Hi, %player%, it's now %time%"
 ```
 
 ## Removing the Shop
